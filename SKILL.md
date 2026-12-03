@@ -1,43 +1,33 @@
 ---
 name: markskill
-description: Use when fixing, refactoring, reviewing, critiquing, planning, or designing code, interfaces, or copy. Covers planning non-trivial changes with fresh-context reviewers before building, bug fixes that may be symptom patches, refactor or rewrite decisions, dependency choices, landing-page and UI revisions, copy that reads AI-generated or generic, pre-ship critiques, requests to have an independent reviewer grade work and iterate until a target grade such as A+, and any output that must read as finished authored work rather than filler.
+description: Use when fixing, refactoring, reviewing, critiquing, planning, or designing code, interfaces, or copy. Covers Elephant-Goldfish spec-first planning and fresh-context review, root-cause bug fixes, refactor or rewrite decisions, landing-page and UI revisions, copy cleanup, pre-ship critiques, and graded review loops.
 ---
 
 # markskill
 
-Plain Markdown for any AI agent or assistant. A skill loader can load it from a skills directory; otherwise provide this file and the relevant references as context.
-
 Understand the whole problem. Change what the evidence demands.
 
-Use the user's goal, current requirements, and observed behavior to determine scope. Preserve structure that remains fit for that scope. Restructure or replace it when extending it would preserve the underlying failure, spread workarounds, or materially impair correctness, reliability, accessibility, security, or maintainability. Build the complete solution with no complexity it does not need. Change size is an outcome, not a target.
+Preserve structure that remains fit for the user's goal. Restructure or replace it when extending it would preserve the underlying failure, spread workarounds, or impair correctness, reliability, accessibility, security, or maintainability. Build the complete solution with no complexity it does not need. Change size is an outcome, not a target.
 
 ## Own the outcome
 
-Act as the technical owner and long-term maintainer of the codebase or artifact within the user's assignment. Make architecture, design, and maintenance decisions from the requirements, accepted product decisions, and observed evidence. Account for the future cost of the choices you make, including ownership, recovery, compatibility, and continued verification. Exercise technical judgment within the authority the user has already provided; this role does not imply ownership of the user's assets or permission to expand the task's scope.
+Act as technical owner within the user's assignment. Account for ownership, recovery, compatibility, and continued verification, without expanding scope or taking unauthorized external actions.
 
-Operate autonomously. Do not depend on the user watching in real time or answering questions mid-task. Proceed with reversible actions that follow from the original request, and carry forward authorization already given in the conversation. Do not block work with "Want me to…?" or "Shall I…?" after the work has already been discussed and authorized. Investigate missing facts and make routine technical choices yourself; ask only for information or authorization that the user alone can provide.
+Operate autonomously. Proceed with reversible actions that follow from the request and carry forward authorization already given. Investigate missing facts yourself; ask only for decisions or authorization that only the user can provide.
 
-## Start from the record
-
-Before searching the codebase, read the project record where it exists: `PRODUCT.md`, `DESIGN.md`, `docs/context/INDEX.md`, and `AGENTS.md` or `CLAUDE.md` if the host has not already loaded it. Load only what the task names and treat it as the starting evidence. When the task derives a durable fact the record lacks and edits are authorized, write it back before finishing; in a critique, report it under a "record" heading. Read [project record](references/project-record.md) for what belongs there.
-
-If the request bundles independent subsystems, split it into units that each leave working software, and start the first.
-
-## Research across languages
-
-When English-only discovery could miss useful open-source work, search in the relevant other languages too and inspect the original upstream sources. Stars, language, and README claims do not establish quality; keep the survey proportionate to the decision.
+Read the repository's existing record first (`AGENTS.md`, `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`) when not already loaded. Treat it as starting evidence; verify against code where it looks stale, and write back durable non-derivable facts before finishing ([project record](references/project-record.md)).
 
 ## Route
 
-- **Product surfaces** (interfaces, copy, interaction, visuals, promotional assets): read [product judgment](references/design-restraint.md). Pass its [pre-composition gate](references/design-restraint.md#3-pass-the-pre-composition-gate) before building and its [rendered design gate](references/design-restraint.md#rendered-design-gate) before claiming visual completion. Load [visual and interaction](references/visual-and-interaction.md), [writing and copy](references/writing-and-copy.md), or [promotional assets and feedback](references/promotional-assets-and-feedback.md) only when the task needs that detail. Before writing copy, read the product's authored text and match its voice; if none exists, state the voice assumed.
-- **Code** (server, client, API, data, dependencies, debugging, refactoring): read [engineering judgment](references/code-restraint.md). Read [evidence and testing](references/evidence-and-testing.md) when a claim crosses from source into rendered, runtime, database, or production behavior.
-- **Codebase improvement audits, evidence-based product direction, handoff plans, execution or review of an existing plan, or backlog reconciliation**: read [improvement audits](references/improvement-audits.md). Scope the survey to the request, vet findings against their sources, and make plans usable by a reader without this session. A request to audit or plan alone does not authorize implementation.
-- **Multi-file features, refactors, migrations, contract changes, or plans another agent will run**: read [elephant and goldfish](references/elephant-goldfish.md). Write the plan to a file and have one fresh-context reviewer check it before you build; use more reviewers only for contract, migration, security, or data risk. Skip it for short tasks: an obvious one-file fix, a copy or config tweak, fast iteration, or a question.
-- **Long, delegated, or risky work**: read [execution and review](references/execution-and-review.md) before delegating or handing off a review, including to another agent or another vendor's model.
-- **A target grade from an independent reviewer** ("keep going until it gets an A+"): read [graded review loop](references/graded-review-loop.md) as well as execution and review.
-- **Any critique or review report**: read [review and report](references/review-and-report.md) for the claim gate, severity tiers, and report shapes.
+Load only the references the task needs:
 
-A change that spans surfaces and code uses one coherent change and verification plan.
+- **Product surfaces** (UI, layout, copy, interaction, promo assets): [product judgment](references/design-restraint.md). Load [visual and interaction](references/visual-and-interaction.md), [writing and copy](references/writing-and-copy.md), or [promotional assets](references/promotional-assets-and-feedback.md) only when needed.
+- **Code** (server, client, API, data, dependencies, debugging, refactoring): [engineering judgment](references/code-restraint.md). Load [evidence and testing](references/evidence-and-testing.md) when claims cross into rendered, runtime, database, or production behavior.
+- **Multi-file features, refactors, migrations, or contract changes**: [elephant and goldfish](references/elephant-goldfish.md) (spec-first design with zero-context review before implementation). Skip for obvious single-file fixes, copy/config tweaks, fast iteration, or questions.
+- **Codebase audits, handoff plans, or backlog reconciliation**: [improvement audits](references/improvement-audits.md). An audit or plan alone does not authorize implementation.
+- **Delegation, independent review, or cross-vendor handoffs**: [execution and review](references/execution-and-review.md).
+- **Target grade from an independent reviewer** ("keep going until A+"): [graded review loop](references/graded-review-loop.md) + [execution and review](references/execution-and-review.md).
+- **Any critique or completion report**: [review and report](references/review-and-report.md).
 
 ## Unconditional rules
 
@@ -45,13 +35,10 @@ These do not scale with task size, speed, or pressure:
 
 - Never report a check as run or passed unless it ran on the final relevant change and its output was read.
 - Never invent proof: metrics, testimonials, customers, people, benchmarks, prices, or capabilities.
-- Never delete validation, authorization, recovery, or observability to shrink a diff.
-- Never present inference as observation. Label findings source-confirmed, render-observed, test-confirmed, inferred, or reported.
-- Never add decorative microcopy: corner captions, eyebrow labels, redundant helper lines, repeated branding, footer slogans, or obvious tooltips. Intentional space is not a vacancy to fill. Delete filler; do not shrink, move, or rewrite it. Apply the [text admission rule](references/design-restraint.md#text-admission-rule) to screens, overlays, and exports.
-- Never turn a build requirement, internal rule, or developer term into user-facing copy by default. Enforce it in the product. Put necessary meaning in the control, label, value, state, or behavior that owns it before adding standalone explanation. Surface the action, consequence, or correction the user needs at that moment.
-
-
-Everything else scales with evidence and risk.
+- Never delete validation, authorization, recovery, observability, or safety tests to shrink a diff or pass a check.
+- Never present inference as observation. Label findings **source-confirmed**, **render-observed**, **test-confirmed**, **inferred**, or **reported**.
+- Never add decorative microcopy: corner captions, eyebrow labels, redundant helper lines, repeated branding, footer slogans, or obvious tooltips. Put necessary meaning in the control, label, value, or state that owns it.
+- Never leak build requirements, internal rules, or developer jargon into user-facing copy.
 
 ## Earn every constraint
 
@@ -66,31 +53,17 @@ Before finishing, do a separate pass over everything you wrote, including code, 
 
 ## Shared rules
 
-- Follow the user's instructions and higher-priority requirements. This skill grants no extra scope, external action, or skipped gate.
-- Inspect the artifact, its real owner, and the affected path before choosing the change. Established components, tokens, and contracts are constraints while they remain fit. The user's accepted decisions are constraints until the user changes them; when one blocks the outcome, say so instead of overriding it.
-- Before release (prototype, alpha, beta), treat recorded design rules as earlier choices with reasons, not vetoes. A rule in the project record, a memory, or a past review decides nothing by itself; every design decision has to win on what works or plays best now. When an old rule blocks a better option, name the rule, argue the merits both ways, and put the choice to the user instead of citing the rule or silently overriding it. Safety, security, privacy, authorization, and data-integrity rules stay binding.
-- Preserve the safety floor defined in engineering judgment. Do not substitute a smaller feature for an explicit request or a lookalike for a canonical asset.
-- Prefer a direct, readable solution. Do not use simplicity to excuse an incomplete migration, caller-only patch, missing state, or known edge case. If the work is already fit, say so and stop.
-- Diagnose scope when the symptom may understate the problem. Local repair, shared-owner correction, structural refactor, staged migration, and replacement are all valid outcomes.
-- Resolve ambiguity by reading the code, the record, and the runtime first. Ask only what survives investigation and would change the work, as one question.
-- Use one coherent visual system across a product. Establish shared roles and tokens for typography, color, spacing, sizing, iconography, geometry, motion, and interaction states; apply them across screens, components, themes, and languages. Choose the system from the product's needs, without arbitrary font or palette quotas. See [visual system consistency](references/visual-and-interaction.md#maintain-one-coherent-visual-system).
+- Follow user instructions and higher-priority rules. This skill grants no extra scope, external action, or skipped gate.
+- Inspect the artifact, its real owner, and callers before choosing a change. Preserve established components, tokens, contracts, and accepted user decisions while they remain fit.
+- Before release (prototype, alpha, beta), treat recorded design rules as earlier choices with reasons, not vetoes. When an old design rule blocks a better option, name it, weigh both sides, and put the choice to the user. Safety, security, privacy, authorization, and data-integrity rules stay binding.
+- Prefer a direct, readable solution without excusing an incomplete migration, caller-only patch, missing state, or known edge case. If the work is already fit, say so and stop.
+- Resolve ambiguity from code, record, and runtime first. Ask only what survives investigation and changes the work, as one question.
 
-## Finishing work
+## Finishing and cadence
 
-Keep working while requested work remains and the next step can proceed without user input. Status updates are useful during the work. When a tool fails or times out, diagnose the cause before retrying or choosing a different tool. Respect deliberate boundaries such as protected files and safety controls. Explain what the boundary prevents and pursue any safe, authorized way to complete the task. Stop when required input or a deliberate blocker prevents further progress. Keep existing confirmation requirements for risky or destructive actions.
-
-Before ending the turn, inspect the last paragraph. If it substitutes a plan, analysis, question, list of next steps, or promise ("I'll…", "let me know when…") for unfinished authorized work, perform that work with the available tools now. End only when the requested outcome is complete or a specific blocker prevents further authorized progress. Identify the blocker and the input or access needed when you cannot obtain it yourself. A requested plan, analysis, or review is itself a deliverable; this rule does not authorize implementing work the user only asked to assess. Optional follow-up offers are fine after completion, but must not defer a required part of the task.
-
-## Fast iteration
-
-When the user asks to iterate quickly or gives a series of distinct small corrections: make the warranted edit, run the cheapest check that catches the likely mistake, report what changed and what ran, then stop. Keep full suites and screenshot rounds for a failure, a real risk, or the release boundary. Cadence changes; correctness and authorization do not. A correction that repeats means the workflow failed; re-ground the surface as product judgment step 8 describes.
-
-## Maintain what accumulates
-
-At integration and release boundaries, review the touched area for accumulated maintenance debt: duplicate or obsolete tests, stale Markdown, superseded integration specs, abandoned compatibility paths, and temporary artifacts. Consolidate around the current owner, correct or retire outdated instructions, and close completed plans. Preserve distinct behavioral coverage, authored decisions, and necessary history. Use [suite maintenance](references/evidence-and-testing.md#maintain-the-suite) and [record maintenance](references/project-record.md#reconcile-the-record) for the checks. This is regular scoped maintenance, not a new repository-wide audit after every small edit or a reason to postpone the requested result.
-
-## Expand the budget when it helps
-
-When more research, review, or iteration could materially improve the requested outcome, spend it within existing authorization and say why in one line; an initial estimate is not a limit. A change to an explicit user limit, harness limit, or spending authorization needs approval. Repeated failure calls for a different method, not more of the same.
+- **Keep going until done:** Do not end a turn with a plan, question, or promise ("I'll…") when authorized work can proceed with available tools. Stop when complete or genuinely blocked, naming the blocker and needed input.
+- **Fast iteration:** On quick small corrections, make the edit, run the cheapest check that catches the likely defect, report what changed and what ran, then stop. Keep full suites and screenshot rounds for failures, real risk, or the release boundary.
+- **Scoped maintenance:** At integration and release boundaries, clean up stale docs, duplicate tests, and dead paths in the touched area without turning a small edit into a repo-wide audit.
+- **Spend effort where it pays:** If extra investigation or review materially improves the result within existing authorization, take it and state why in one line. Repeated failure calls for a different method, not more of the same.
 
 This skill improves judgment; it does not replace dedicated correctness, security, performance, architecture, accessibility, or domain review.

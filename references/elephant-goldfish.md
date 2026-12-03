@@ -1,84 +1,68 @@
 # Elephant and goldfish
 
-Adapted from Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache 2.0) and Dave Rensin's essay [Elephants, Goldfish, and the New Golden Age of Software Engineering](https://medium.com/@drensin/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874). The wording and the scaling rules below are markskill's own.
+Adapted from Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache 2.0) and Dave Rensin's essay [Elephants, Goldfish, and the New Golden Age of Software Engineering](https://medium.com/@drensin/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874).
 
-A single long session that interviews the user, designs the change, writes it, and reviews it validates its own assumptions. The fix is a split by context:
+AI writes code faster than humans can audit line-by-line, and a single long session that brainstorms, designs, codes, and reviews validates its own blind spots. The fix is strict separation between **design** and **implementation**, and between **context-rich authoring** and **zero-context review**:
 
-- **Elephant:** the working session. It holds the user's goal, the project record, the conversation, and the codebase map. It explores the problem, writes the plan, and implements.
-- **Goldfish:** fresh reviewers with no conversation history. Each gets only the written artifact, the repository, and one lens. What the artifact does not say, the goldfish does not know, so every unstated assumption surfaces as a finding.
-- **User:** owns product trade-offs and accepted decisions. Everything else the elephant resolves itself, as `SKILL.md` "Own the outcome" requires.
+- **Elephant (design only, no code):** the long-horizon session holding the user's goal, project record, conversation, and codebase map. It explores, debates trade-offs, and writes a standalone design specification. It does not write implementation code.
+- **Goldfish (zero-context reviewers):** stateless sub-agents with zero conversation history. Each receives only the written specification, referenced repository files, and one lens. Because a goldfish shares none of the brainstorming context, every unstated assumption, missing definition, or hand-wave surfaces as a finding.
+- **Implementer (fresh execution):** once the spec passes review and user trade-offs are settled, implementation runs strictly against the approved spec — ideally in a fresh session/context so the spec is proved standalone.
+- **User:** owns product trade-offs and final approval of the spec before implementation. Routine technical choices stay with the elephant (`SKILL.md` "Own the outcome").
 
 ## When to use it
 
-Use it for multi-file features and refactors, migrations, contract or schema changes, multi-file fixes whose cause is not yet proven, new tools or surfaces, and any plan another session or agent will execute.
+Use it for multi-file features and refactors, migrations, schema or contract changes, ambiguous designs, multi-file bugs whose cause is not yet proven, and any spec another session or agent will execute.
 
-Skip it for short tasks, where the review costs more than the mistake it could catch:
+Skip it when review costs more than the mistake it could catch:
 
-- a one-line or single-file fix with an obvious cause and an existing check;
+- an obvious single-file fix with an existing check;
 - a copy, style, or config tweak;
 - fast iteration (`SKILL.md` "Fast iteration");
-- a question, a lookup, or a read-only explanation;
+- a question, lookup, or read-only explanation;
 - work the user explicitly asked to keep quick.
 
-When unsure, ask whether a fresh reader of the plan could plausibly find something the elephant missed. If yes, run at least the light pass.
+## The workflow
 
-## The loop
-
-1. **Elephant writes the plan to a file.** Not chat. Keep it at architecture altitude: problem, goals and non-goals, the chosen approach and the alternatives it beat, risks and failure modes, the exact files to create, change, or delete, phases that each leave working software, and the checks that prove each phase. Implementation code belongs in the repository, not in the plan (see [execution and review](execution-and-review.md#keep-the-brief-compact)).
-2. **Goldfish review the plan** through the lenses below, sized to the work.
-3. **Elephant triages the findings.** Verify each against the repository. Fix the plan for valid findings, reject wrong ones with evidence, and carry only genuine product trade-offs to the user, together, as one question.
-4. **Elephant implements** against the triaged plan. The plan's file list is the write boundary; a change outside it is either a plan correction (record why) or scope creep (drop it).
-5. **Goldfish review the result** when the change meets the independent-review bar in [execution and review](execution-and-review.md#hand-off-independent-review).
-6. **Check drift** before finishing: does the plan, design doc, or project record still match what shipped? Correct whichever is wrong, per [record maintenance](project-record.md#reconcile-the-record).
+1. **Brainstorm (optional, for open-ended ideas).** Explore options with the elephant and write a short concept brief. Run a quick multi-lens goldfish pass on the brief to kill weak premises before investing in a full spec.
+2. **Draft the spec (Elephant — no code).** Write the design document to a file, not chat. Cover: problem and non-goals, chosen approach and rejected alternatives, interfaces and data flow, failure modes and recovery, exact files to create/edit/delete, ordered phases that each leave working software, and the concrete check that proves each phase. For large or uncertain specs, draft section-by-section so the user can course-correct before the whole document hardens. Keep implementation code out of the spec.
+3. **Review (Goldfish — zero context).** Spawn fresh read-only goldfish reviewers against the spec file and repository using the lenses below. Prompt them to lead with risks, missing logic, and unstated assumptions — never flattery.
+4. **Resolve (Elephant).** Verify every finding against the repository. Fix valid gaps directly in the spec, disprove wrong claims with file:line evidence, and bring only genuine product trade-offs to the user as one concise question. Run one targeted re-check on changed sections when blockers were fixed; do not loop until silence.
+5. **Implement (from the approved spec).** Hand the approved spec to implementation — in a fresh context/session when the host supports it — applying the repository's coding and test rules. The spec's file list is the write boundary; changes outside it are either spec updates (record why) or scope creep (drop).
+6. **Drift check (Goldfish).** After implementation, compare the shipped code and touched docs against the approved spec and fix any divergence before closing.
 
 ## Lenses
 
-Each goldfish takes one lens. Give it the lens text, not a persona name.
+Give each goldfish its lens text verbatim, not a persona label:
 
-- **Zoom out.** Does the plan solve the root problem, not a symptom? Is anything built for a speculative future need? Does something in the codebase or a maintained library already do this? Search before answering. Is the new logic in the right layer? Does the plan drop into implementation detail where it should state interfaces and data flow?
-- **Comprehension.** Paraphrase first: what the plan proposes, and how the existing system works according to the plan, in two to five sentences each. A section that cannot be paraphrased is a blocker. Then flag project-specific terms, prerequisites, and "the system handles this" claims the plan never defines or links. The elephant compares the paraphrase with the intent; a wrong paraphrase is a finding.
-- **Critic.** Were real alternatives considered, and were they rejected for concrete reasons? What are the failure modes, security and data risks, scale limits, and recovery paths? What happens on retry, duplicate, partial failure, and rollback?
-- **Readiness.** Could a capable engineer new to the codebase execute this on the first attempt with zero design decisions left to them? Are the exact file paths listed? Does every phase leave a buildable, checkable state? Does each phase name the check that proves it?
-- **Drift** (for result review or maintenance). Compare the named documents with the current source and list every divergence with both locations. The goldfish reports; the elephant decides which side is wrong.
+- **Zoom out:** Does this solve the root problem rather than a symptom? Is anything built for a speculative future need? Does existing code or a maintained library already cover it? Search before answering. Is logic in the right layer? Does the spec leak implementation code where it should define interfaces and contracts?
+- **Comprehension:** Paraphrase in 2–5 sentences what the spec proposes and how the existing system works according to the spec alone. Any section that cannot be paraphrased cleanly is a blocker. Flag undefined terms, hidden prerequisites, and "the system handles this" hand-waves. The elephant compares the paraphrase against intent; a wrong paraphrase is a spec defect.
+- **Critic:** Were real alternatives rejected for concrete reasons? What breaks on retry, duplicate, partial failure, concurrency, auth/security boundary, scale limit, or rollback? Lead with the highest-impact failure modes and unstated assumptions.
+- **Readiness:** Could an engineer with zero prior chat history implement this on the first attempt with no open design decisions? Are exact file paths, contracts, buildable phases, and verification commands specified?
+- **Drift (post-implementation):** Compare the approved spec and touched docs with the final diff and list every divergence with both locations.
 
-## Size the swarm
+## Sizing
 
-- **Light pass** (the default: a feature, refactor, or cross-file change): one goldfish with the zoom-out and readiness lenses together.
-- **Standard** (a cross-owner contract, migration, security boundary, or data risk): zoom out, comprehension, critic, and readiness as parallel goldfish.
-- **Heavy** (the riskiest of those, where a miss is costly to recover): the standard set, plus a second zoom-out pass after the plan absorbs the critic's additions, since fixes tend to add complexity. Run duplicate goldfish on the critic lens when recall matters more than cost.
+- **Light (default for routine multi-file work):** one goldfish running Zoom out + Readiness together.
+- **Standard (contracts, migrations, security, or data risk):** all four design lenses (`Zoom out`, `Comprehension`, `Critic`, `Readiness`) in parallel.
+- **Heavy (high-blast-radius changes):** Standard, plus a second Zoom out pass after absorbing Critic additions (fixes tend to add complexity).
 
-Goldfish are read-only and cheap; still respect [share the machine](execution-and-review.md#share-the-machine).
+Respect [share the machine](execution-and-review.md#share-the-machine) when running parallel reviewers.
 
-## Brief a goldfish
+## Goldfish brief (strict isolation)
 
-The brief is the isolation. Anything the elephant adds beyond the artifact leaks its bias back in.
-
-Give it:
-
-- the artifact path (and the base revision, for result review);
-- the repository, read-only;
-- the one lens, verbatim;
-- the project record files that a newcomer would be pointed to; and
-- the return contract.
-
-Never give it the conversation, a summary of the reasoning, the elephant's preferred answer, or phrases such as "the user already decided" that are not written in the artifact. If the plan relies on a decision, the plan must state it; a goldfish that flags it as missing has found a real gap.
+Never pass conversation history, design rationale not written in the spec, "the user already decided", or a desired verdict. If a decision matters, it belongs in the spec; a goldfish flagging its absence found a real gap.
 
 ```markdown
 ## Goldfish: <lens>
-Artifact: <path> (base <revision>, if reviewing a result)
+Spec: <path> (base <revision>, for post-implementation drift)
 Read first: <project record files>
-Lens: <the lens text above>
-You have no other context. Do not edit files. Report findings ranked Blocker, Major, Nit. For each: affected section or lines, what is wrong, why it matters, and the evidence (file and line) for any claim about the code. List what you could not verify.
+Lens: <verbatim lens text>
+You have no other context. Do not edit files. Lead with risks, unstated assumptions, and gaps—no praise. Rank findings Blocker, Major, Nit with section/lines, concrete impact, and file:line evidence. List what you could not verify.
 ```
 
-## Handle the returns
+## Handling returns and host limits
 
-- A goldfish that timed out, failed, or returned nothing did not review. Retry once; then mark it "not run". Never count it as a clean lens.
-- Merge the returns into one findings file grouped by severity, with duplicates collapsed and each finding tagged with its lens. Keep long reports out of chat; point to the file.
-- Findings are evidence to verify, not commands. Apply the triage rules in [execution and review](execution-and-review.md#hand-off-independent-review): check each claim against the repository, push back with evidence, and search for real callers before building anything a reviewer called incomplete.
-- Fix blockers before implementing. Majors are fixed or disproved. Nits are taken when cheap, otherwise dropped without ceremony.
-- Do not loop the plan review until silence. One pass, triage, one targeted re-check of changed sections when blockers were fixed. A graded target is the exception (`references/graded-review-loop.md`).
-
-## Without subagents
-
-When the host cannot start a fresh context, a review in the same session is not a goldfish; say so instead of presenting it as independent. Use another agent or vendor per [across agents and vendors](execution-and-review.md#across-agents-and-vendors), or run the lenses as a self-check and label the result "self-reviewed".
+- A timed-out or empty goldfish did not review. Retry once, then mark `not run` — never count it as clean.
+- Merge multi-lens returns into one deduplicated findings file ranked by severity. Keep long reports out of chat; link the file.
+- Findings are evidence to verify, not commands. Fix blockers, fix or disprove majors with evidence, take cheap nits and drop the rest.
+- When the host cannot spawn a fresh context, use another agent/vendor per [across agents and vendors](execution-and-review.md#across-agents-and-vendors), or run the lenses as a self-check and label the result **self-reviewed** (never independent).
