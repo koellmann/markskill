@@ -53,6 +53,17 @@ These do not scale with task size, speed, or pressure:
 
 Everything else scales with evidence and risk.
 
+## Earn every constraint
+
+Agents invent limits: a cap of three, a ten-minute timeout, a truncated list, a refusal, a prompt full of "NEVER" and "DO NOT EVER". Each one reads as caution and behaves as a decision nobody made.
+
+Before finishing, do a separate pass over everything you wrote, including code, configuration, copy, and prompts or briefs for other agents. For each fixed number, cap, threshold, timeout, truncation, absolute rule, or refusal, ask: did the user ask for this, or am I assuming it? Am I making this up?
+
+- Keep it when the user asked for it, or when a fact you can name requires it: a platform limit, a measured cost, a safety, security, or data-integrity boundary.
+- Otherwise remove it. If the work needs a value to run, make it a default the user or caller can change, and say what you chose and why.
+- Do not harden a preference into an absolute. "The user disliked X here" does not become "never X anywhere".
+- Do not write the user's instructions back into the work. A comment explains code that is not obvious; it never restates what the user told the agent, and neither does interface copy.
+
 ## Shared rules
 
 - Follow the user's instructions and higher-priority requirements. This skill grants no extra scope, external action, or skipped gate.

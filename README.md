@@ -24,6 +24,10 @@ markskill traces behavior through its invariants, callers, data lifecycle, and o
 
 Work that crosses both sides uses one coherent change and a verification plan that fits the change.
 
+## Earned constraints
+
+Agents add limits nobody asked for: a cap of three, an arbitrary timeout, a truncated list, an absolute "never" in a prompt. markskill makes the agent take a separate pass over its own work and ask, for every fixed number, cap, absolute rule, or refusal: did the user ask for this, or am I making it up? A constraint stays when the user asked for it or a named fact requires it, such as a platform limit or a safety boundary. Anything else is removed or becomes a default the user can change. The same pass removes comments and copy that only repeat what the user told the agent.
+
 ## Improvement audits and handoffs
 
 For a codebase audit, markskill scopes the survey, checks findings against their source, and ranks the work with its uncertainty and trade-offs. It can turn selected work into a handoff plan with a recorded baseline, verification, and boundaries, then reconcile that plan as the repository changes. An audit or plan alone does not authorize implementation; when the user asks for the work, markskill can carry it through.
