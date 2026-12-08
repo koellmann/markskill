@@ -12,6 +12,15 @@ Before editing:
 - separate the reported symptom from the shared cause; and
 - cover plausible missing, empty, malformed, duplicate, stale, delayed, and boundary inputs without building defensive machinery for impossible cases.
 
+## Keep the edit within the request
+
+- Start with the current diff so you can tell your work from changes already present. For a small batch, map each request to its owner and the affected callers. Keep this in working context. A separate plan or review is unnecessary for a direct edit.
+- Trace any shared code before changing it. Preserve existing defaults, stored data, caller contracts, and behavior in other modes unless the request changes them. Reuse the current path if it fits. Leave nearby cleanup, formatting, renames, and refactors alone.
+- If the diff grows, identify the exact dependency that forced each additional area. Keep required companion changes, such as generated files that must match their source. If the fix needs a broader rewrite, explain the concrete blocker and get agreement before expanding the task.
+- Review the diff against the requests before handoff, commit, or deployment. Remove your unexplained edits and keep pre-existing work intact. If a working path breaks, first trace and remove the unintended behavior change. Apply the testing rules in `SKILL.md` separately.
+
+For example, if changing a stream channel leaves a stale display name, trace which state owns the name and image. Update that identity through the existing channel path. Keep unrelated menus, connection flows, and saved settings out of the diff.
+
 ## Diagnose before fixing
 
 When the cause is not established:
@@ -39,7 +48,7 @@ Keep diffs coherent: optimize for clean ownership and readability, not lowest li
 
 1. Find every caller and sibling path through the broken invariant.
 2. Fix the invariant at its shared owner (keep a caller-only patch only when semantics genuinely differ).
-3. Add regression evidence on a sibling or boundary path to prove the owner was fixed.
+3. Inspect the sibling or boundary path to confirm it uses the corrected owner. Run or add tests only under the testing rules in `SKILL.md`.
 
 ## Comment the code as it is
 

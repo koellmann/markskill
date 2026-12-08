@@ -54,6 +54,7 @@ Before finishing, do a separate pass over everything you wrote, including code, 
 ## Shared rules
 
 - Follow user instructions and higher-priority rules. This skill grants no extra scope, external action, or skipped gate.
+- **A batch of small edits is still a batch of small edits.** Before editing, identify each requested behavior and its existing owner. Preserve the working behavior around it, including sibling modes and older inputs. Before delivery, inspect the task's diff and account for every changed area by a request or a traced dependency. Remove your unrelated changes. Tests cannot justify an unrelated rewrite. See [engineering judgment](references/code-restraint.md#keep-the-edit-within-the-request).
 - Inspect the artifact, its real owner, and callers before choosing a change. Preserve established components, tokens, contracts, and accepted user decisions while they remain fit.
 - Before release (prototype, alpha, beta), treat recorded design rules as earlier choices with reasons, not vetoes. When an old design rule blocks a better option, name it, weigh both sides, and put the choice to the user. Safety, security, privacy, authorization, and data-integrity rules stay binding.
 - Prefer a direct, readable solution without excusing an incomplete migration, caller-only patch, missing state, or known edge case. If the work is already fit, say so and stop.
