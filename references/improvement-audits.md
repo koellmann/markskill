@@ -30,7 +30,7 @@ Each plan should stand alone for a reader with no session history. Include:
 
 Before execution, compare the recorded baseline with the current commit and relevant working-tree state, including untracked files. Re-read changed owners and callers. If the plan has drifted, reassess whether the problem still exists and update the approach before editing; do not overwrite concurrent work. An approved plan is not a substitute for current evidence.
 
-When delegation is authorized, supply the plan and necessary constraints to an executor that can access them. Choose capability and isolation to fit the work and host; never assume a cheaper agent, a worktree, or a particular tool exists. Inspect the resulting changes and evidence against the intended outcome. Reuse valid checks and run the additional verification the change requires; do not repeat a full suite without reason. Follow [execution and independent review](execution-and-review.md) for delegation and return contracts.
+When delegation is authorized, supply the plan and necessary constraints to an executor that can access them. Choose capability and isolation to fit the work and host; never assume a cheaper agent, a worktree, or a particular tool exists. Inspect the resulting changes and evidence against the intended outcome. Follow the testing mode in `SKILL.md` and the [delegation and return contracts](execution-and-review.md).
 
 ## Reconcile a backlog
 

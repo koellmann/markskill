@@ -34,10 +34,10 @@ Use subagents only for bounded, independent work where delegation is authorized 
 | Excuse | Reality |
 | --- | --- |
 | "A smaller diff is safer." | A patch that preserves the failure is the larger change once it recurs. |
-| "The user said fast, so skip the check." | Fast iteration changes cadence, not correctness. Run the cheapest check that catches the likely mistake. |
+| "We are deploying, so run the usual suite." | Fast iteration remains in effect. Full-release tests require explicit confirmation of feature freeze and full launch. |
 | "The test passed, so the owner is fixed." | A test proves its own contract. Exercise the sibling path that separates an owner fix from a symptom patch. |
 | "Linter and build are clean." | They prove syntax and types, not behavior. |
-| "I ran it earlier." | Evidence applies to the tree it ran on. Re-run after the last relevant change. |
+| "I ran it earlier." | Evidence applies to the tree it ran on. Report stale evidence as such and rerun only an authorized check. |
 | "The reviewer approved it." | Review output is evidence to verify, not a verdict. |
 | "It will be obvious next time." | It was not obvious this time. Write the fact into the record while the evidence is in hand. |
 | "This just needs a redesign." | A redesign needs a failure the current composition cannot fix. If the work is fit, say so and stop. |

@@ -1,8 +1,10 @@
 # Execution and independent review
 
-Use this reference only when work is long, multi-stage, delegated, vulnerable to context loss, or risky enough that an independent review can materially improve confidence. Ordinary fixes stay direct: inspect, change, run the checks the change calls for, and report. For the plan-first, fresh-reviewer loop that most non-trivial work uses, see [elephant and goldfish](elephant-goldfish.md); this file supplies its delegation and triage rules.
+Use this reference only when work is long, multi-stage, delegated, vulnerable to context loss, or risky enough that an independent review can materially improve confidence. Ordinary fixes follow the fast-iteration default in `SKILL.md`. For plan-first work, see [elephant and goldfish](elephant-goldfish.md).
 
 ## Keep the brief compact
+
+Carry the fast-iteration testing limit in every brief. State which commands the delegate may run, if any, and whether the user confirmed feature freeze and full launch. Delegation, review, and parallel work never expand the test scope. Stop a delegate that starts an out-of-scope check.
 
 For each meaningful work unit, record only what another capable engineer would need to continue or assess it:
 
@@ -54,7 +56,7 @@ The delegate returns one status and a short report, with detail in a file:
 
 Tell the delegate to stop and report rather than guess when it finds several valid architectures, reads file after file without progress, or would need to restructure what the plan did not anticipate. A delegate never silently produces work it doubts. On a blocked return, change something before retrying: more context, a smaller unit, a more capable delegate, or a corrected plan.
 
-When parallel units return, check for conflicting edits, run the combined checks on the merged tree, and spot-check for the same mistake repeated across units.
+When parallel units return, inspect the merged diff for conflicts and repeated mistakes. Run only the checks authorized for the current mode.
 
 ## Share the machine
 

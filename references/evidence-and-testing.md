@@ -2,6 +2,14 @@
 
 Use this reference when claims cross from source into rendered, runtime, database, or production behavior.
 
+## Fast iteration and full launch
+
+- Before starting a command, ask what it does. Compiling, packaging, publishing, and reading the published revision are release operations. An additional unit suite, smoke script, browser interaction, screenshot comparison, or device matrix is optional verification unless an enforced gate requires it.
+- Default to source inspection and the shortest authorized delivery path. If the build or deploy fails, diagnose the actual failure and retry the failed step. Do not turn a failure into permission to run a broader suite.
+- Require explicit confirmation of both a feature freeze and full launch before adding tests or running the full-release deployment tests. A date, branch name, commit, production URL, or request to deploy supplies neither confirmation by itself.
+- Preserve test files and existing safeguards. Inspect wrappers before calling them and use an authorized build or deploy entry point that does not run optional checks. Do not disable a mandatory gate to save time.
+- Report only the evidence you obtained. Build success and a live revision establish delivery. Keyboard, device, and gameplay behavior remain unverified until someone exercises them.
+
 ## Evidence lanes and labels
 
 Keep human judgment, source inspection, and runtime/rendered evidence separate until synthesis, and label material findings:
