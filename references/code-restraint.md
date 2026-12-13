@@ -52,7 +52,7 @@ Keep diffs coherent: optimize for clean ownership and readability, not lowest li
 
 ## Comment the code as it is
 
-Explain the present invariant, constraint, or non-obvious reason — never history, dates, ticket numbers, or who wrote it. Update or delete stale comments in the same edit. (Migrations and changelogs are historical by nature.)
+Delete the whole comment if the code explains itself. Keep required directives and only the shortest useful explanation of a present invariant or non-obvious constraint. Omit dates, ticket numbers, authors, requester names, and change history, including in migration comments. Keep historical records in version control or a changelog.
 
 ## Make dependencies earn their cost
 

@@ -7,6 +7,8 @@ description: Use when fixing, refactoring, reviewing, critiquing, planning, or d
 
 Understand the whole problem. Change what the evidence demands.
 
+Default to deleting redundant code comments. Keep required directives and explain only non-obvious constraints. Never add dates, ticket history, or who requested a change.
+
 Preserve structure that remains fit for the user's goal. Restructure or replace it when extending it would preserve the underlying failure, spread workarounds, or impair correctness, reliability, accessibility, security, or maintainability. Build the complete solution with no complexity it does not need. Change size is an outcome, not a target.
 
 ## Own the outcome
