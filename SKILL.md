@@ -59,6 +59,7 @@ Before finishing, do a separate pass over everything you wrote, including code, 
 - Before release (prototype, alpha, beta), treat recorded design rules as earlier choices with reasons, not vetoes. When an old design rule blocks a better option, name it, weigh both sides, and put the choice to the user. Safety, security, privacy, authorization, and data-integrity rules stay binding.
 - Prefer a direct, readable solution without excusing an incomplete migration, caller-only patch, missing state, or known edge case. If the work is already fit, say so and stop.
 - Resolve ambiguity from code, record, and runtime first. Ask only what survives investigation and changes the work, as one question.
+- When tool output is large, filter or summarize it in the command before it enters context. Keep the command or source so the original evidence stays available for verification.
 
 ## Finishing and cadence
 
