@@ -4,7 +4,7 @@
 
 **Understand the whole problem. Change what the evidence demands.**
 
-markskill is a judgment framework for AI agents and assistants working on code and product surfaces. It helps an agent decide whether the warranted change is a local repair, a shared-owner correction, a structural refactor, a staged migration, or a replacement. It looks for the complete solution with no complexity it does not need, and it refuses invented proof and claims the evidence does not support.
+markskill is a set of written instructions for AI agents and assistants that work on code and product design. It asks them to find the real cause of a problem, choose the right size of change, and show how they checked it. It helps an agent decide whether the warranted change is a local repair, a shared-owner correction, a structural refactor, a staged migration, or a replacement. It looks for the complete solution with no complexity it does not need, and it refuses invented proof and claims the evidence does not support.
 
 The [framework overview](https://koellmann.github.io/markskill/) summarizes its scope and components.
 
