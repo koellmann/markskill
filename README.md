@@ -6,7 +6,7 @@
 
 markskill is a judgment framework for AI agents and assistants working on code and product surfaces. It helps an agent decide whether the warranted change is a local repair, a shared-owner correction, a structural refactor, a staged migration, or a replacement. It looks for the complete solution with no complexity it does not need, and it refuses invented proof and claims the evidence does not support.
 
-The [framework overview](https://thedevmark.github.io/markskill/) summarizes its scope and components.
+The [framework overview](https://koellmann.github.io/markskill/) summarizes its scope and components.
 
 Any AI agent or assistant that can read Markdown instructions can use it. Hosts that support the Agent Skills convention load `SKILL.md` and its references directly; elsewhere, provide those files as context. It is plain Markdown with no scripts, hooks, or setup commands, and it also works as a review guide for a human.
 
