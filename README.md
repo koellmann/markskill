@@ -56,10 +56,7 @@ The claim is "everything the agent builds and ships." Check it against the files
 
 The skill guides scope, implementation judgment, product surfaces, and verification honesty. It does not replace dedicated review; the last line of `SKILL.md` says which kinds. Its effectiveness must be established per task family and harness rather than assumed from its wording.
 
-## Evaluation status
-
-
-### Re-evaluate as models change
+## Re-evaluate as models change
 
 Models move fast, so this skill is re-audited periodically and after each major model release. Anthropic's guidance is that a skill that worked last month may behave differently today, that a skill may become unnecessary once the base model passes its evals without it, and that evaluations should be rerun periodically to catch drift ([Improving skill-creator](https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills), [Skills for enterprise](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise), [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)). Each audit removes what now restates default model behavior or adds ceremony without a better result.
 
